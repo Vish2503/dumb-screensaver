@@ -38,20 +38,30 @@ void print_frame(int frame_width, int frame_height) {
     printf("┘");
 }
 
-bool should_quit = false;
+volatile bool should_quit = false;
 void sigint_handler(int) { should_quit = true; }
 
-bool should_print_frame = true;
+volatile bool should_print_frame = true;
 void sigwinch_handler(int) { should_print_frame = true; }
 
 int main() {
     struct sigaction sigint;
+    sigemptyset(&sigint.sa_mask);
+    sigint.sa_flags = 0;
     sigint.sa_handler = sigint_handler;
-    sigaction(SIGINT, &sigint, NULL);
+    if (sigaction(SIGINT, &sigint, NULL) == -1) {
+        perror("SIGACTION(SIGWINCH)");
+        exit(1);
+    }
 
     struct sigaction sigwinch;
+    sigemptyset(&sigwinch.sa_mask);
+    sigwinch.sa_flags = 0;
     sigwinch.sa_handler = sigwinch_handler;
-    sigaction(SIGWINCH, &sigwinch, NULL);
+    if (sigaction(SIGWINCH, &sigwinch, NULL) == -1) {
+        perror("SIGACTION(SIGWINCH)");
+        exit(1);
+    }
 
     int frame_width = -1, frame_height = -1;
 
