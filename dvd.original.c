@@ -49,19 +49,13 @@ int main() {
     sigemptyset(&sigint.sa_mask);
     sigint.sa_flags = 0;
     sigint.sa_handler = sigint_handler;
-    if (sigaction(SIGINT, &sigint, NULL) == -1) {
-        perror("SIGACTION(SIGWINCH)");
-        exit(1);
-    }
+    sigaction(SIGINT, &sigint, NULL) == -1;
 
     struct sigaction sigwinch;
     sigemptyset(&sigwinch.sa_mask);
     sigwinch.sa_flags = 0;
     sigwinch.sa_handler = sigwinch_handler;
-    if (sigaction(SIGWINCH, &sigwinch, NULL) == -1) {
-        perror("SIGACTION(SIGWINCH)");
-        exit(1);
-    }
+    sigaction(SIGWINCH, &sigwinch, NULL);
 
     int frame_width = -1, frame_height = -1;
 
